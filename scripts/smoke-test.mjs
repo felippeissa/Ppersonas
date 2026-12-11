@@ -8,7 +8,17 @@ await client.connect(new StdioClientTransport({ command: process.execPath, args:
 const dados = (r) => JSON.parse(r.content[0].text);
 
 const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-assert.deepEqual(tools, ["buscar_persona", "filtrar_personas", "listar_personas", "sortear_personas"]);
+assert.deepEqual(tools, [
+  "abrir_sala_de_testes",
+  "atualizar_teste",
+  "buscar_persona",
+  "filtrar_personas",
+  "finalizar_teste",
+  "iniciar_teste",
+  "listar_personas",
+  "obter_selecao",
+  "sortear_personas",
+]);
 
 const lista = dados(await client.callTool({ name: "listar_personas", arguments: {} }));
 assert.equal(lista.total, 10);
@@ -44,5 +54,56 @@ const prompt = await client.getPrompt({
 });
 assert.match(prompt.messages[0].content.text, /Diegão/);
 
+// --- sala de testes ---
+const salaAberta = dados(await client.callTool({ name: "abrir_sala_de_testes", arguments: { abrir_navegador: false } }));
+assert.match(salaAberta.url, /^http:\/\/127\.0\.0\.1:\d+\/$/);
+const url = salaAberta.url;
+
+const pagina = await fetch(url);
+assert.equal(pagina.status, 200);
+assert.match(await pagina.text(), /Sala de testes/);
+assert.equal((await fetch(url + "sala.js")).status, 200);
+assert.equal((await fetch(url + "..%2Fpackage.json")).status, 404);
+assert.equal((await (await fetch(url + "api/personas")).json()).length, 10);
+
+const sel = await fetch(url + "api/selecao", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ ids: ["joana-batista", "roberto-tanaka", "nao-existe"] }),
+});
+assert.deepEqual((await sel.json()).selecao, ["joana-batista", "roberto-tanaka"]);
+
+const selecao = dados(await client.callTool({ name: "obter_selecao", arguments: {} }));
+assert.equal(selecao.total, 2);
+assert.equal(selecao.personas[0].nome, "Joana Batista Ferreira");
+
+const inicio = dados(await client.callTool({ name: "iniciar_teste", arguments: { alvo: "https://exemplo.test", tarefa: "comprar" } }));
+assert.deepEqual(inicio.participantes, ["joana-batista", "roberto-tanaka"]);
+
+const bloqueada = await fetch(url + "api/selecao", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ ids: [] }),
+});
+assert.equal(bloqueada.status, 409);
+
+const upd = dados(await client.callTool({ name: "atualizar_teste", arguments: { persona_id: "joana-batista", estado: "travou", fala: "A internet caiu de novo" } }));
+assert.equal(upd.historico.length, 2);
+const fora = await client.callTool({ name: "atualizar_teste", arguments: { persona_id: "diego-ferreira", estado: "navegando" } });
+assert.equal(fora.isError, true);
+
+// o estado chega ao vivo pelos eventos
+const eventos = await fetch(url + "eventos");
+const leitor = eventos.body.getReader();
+const primeiro = new TextDecoder().decode((await leitor.read()).value);
+assert.match(primeiro, /A internet caiu de novo/);
+await leitor.cancel();
+
+const fim = dados(await client.callTool({ name: "finalizar_teste", arguments: { resumo: "ok" } }));
+assert.equal(fim.status, "finalizado");
+
+const prompts = (await client.listPrompts()).prompts.map((p) => p.name).sort();
+assert.deepEqual(prompts, ["testar_como_persona", "teste_na_sala"]);
+
 await client.close();
-console.log("smoke test ok: 4 ferramentas, 10 recursos, 1 prompt");
+console.log("smoke test ok: 9 ferramentas, 10 recursos, 2 prompts, sala de testes");

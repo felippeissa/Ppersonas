@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ppersonas · Sala de testes</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="sala.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <span class="logo" aria-hidden="true">PP</span>
+      <div>
+        <strong>Ppersonas</strong>
+        <small>Sala de testes</small>
+      </div>
+    </div>
+    <div class="teste-info" id="teste-info"></div>
+    <span class="status" id="status" data-status="conectando">Conectando…</span>
+  </header>
+
+  <main class="layout">
+    <aside class="painel lista" aria-label="Personas disponíveis">
+      <div class="painel-cabeca">
+        <h2>Personas</h2>
+        <span class="contagem" id="contagem">0 na sala</span>
+      </div>
+      <input id="busca" type="search" placeholder="Buscar nome, cidade, perfil…" aria-label="Buscar personas">
+      <div class="acoes">
+        <button type="button" id="todas">Chamar todas</button>
+        <button type="button" id="limpar">Esvaziar sala</button>
+      </div>
+      <ul id="lista-personas" class="lista-personas"></ul>
+    </aside>
+
+    <section class="sala" aria-label="Sala de testes">
+      <div class="palco" id="palco">
+        <canvas id="cena" aria-label="Sala isométrica com as personas"></canvas>
+        <div id="sobreposicao" class="sobreposicao"></div>
+        <p class="vazio" id="vazio">Chame personas na lista para elas entrarem na sala.</p>
+      </div>
+      <ul class="legenda" aria-label="Legenda dos estados">
+        <li data-estado="aguardando">Aguardando</li>
+        <li data-estado="navegando">Navegando</li>
+        <li data-estado="pensando">Pensando</li>
+        <li data-estado="travou">Travou</li>
+        <li data-estado="desistiu">Desistiu</li>
+        <li data-estado="concluiu">Concluiu</li>
+      </ul>
+    </section>
+
+    <aside class="painel ficha" id="ficha" aria-live="polite"></aside>
+  </main>
+
+  <script type="module" src="sala.js"></script>
+</body>
+</html>

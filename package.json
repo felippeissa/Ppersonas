@@ -1,6 +1,6 @@
 {
   "name": "ppersonas",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Ppersonas (ProtoPersonas): proto-personas brasileiras sintéticas para testes de usabilidade e UX com IA, servidas via MCP",
   "license": "MIT",
   "type": "module",
@@ -9,6 +9,7 @@
   },
   "files": [
     "dist",
+    "web",
     "personas",
     "schema"
   ],
@@ -16,6 +17,7 @@
     "build": "tsc",
     "prepare": "tsc",
     "start": "node dist/mcp/server.js",
+    "sala": "npm run build && node scripts/demo-sala.mjs --simular",
     "validate": "node scripts/validate.mjs",
     "test": "npm run build && npm run validate && node scripts/smoke-test.mjs"
   },

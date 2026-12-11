@@ -64,6 +64,12 @@ claude mcp add ppersonas -- node "$(pwd)/dist/mcp/server.js"
 | Ferramenta | `sortear_personas` | Sorteia N personas (opcionalmente filtradas) com perfil completo |
 | Recurso | `persona://{id}` | Cada persona como recurso JSON |
 | Prompt | `testar_como_persona` | Instruções para a IA testar uma solução no papel da persona e devolver um relatório de usabilidade |
+| Ferramenta | `abrir_sala_de_testes` | Abre a sala de testes visual no navegador |
+| Ferramenta | `obter_selecao` | Perfis das personas que o usuário chamou para a sala |
+| Ferramenta | `iniciar_teste` | Senta as personas à mesa e mostra a solução e a tarefa |
+| Ferramenta | `atualizar_teste` | Mostra ao vivo o estado e a fala de uma persona |
+| Ferramenta | `finalizar_teste` | Encerra o teste e mostra o resumo |
+| Prompt | `teste_na_sala` | Roteiro completo: abre a sala, você escolhe as personas e cada uma testa a solução ao vivo |
 
 Exemplos de pedidos ao Claude:
 
@@ -73,6 +79,26 @@ Exemplos de pedidos ao Claude:
 
 Para usar outra pasta de personas, defina a variável de ambiente `PPERSONAS_DIR`.
 
+## Sala de testes
+
+![Sala de testes do Ppersonas](docs/sala-de-testes.jpg)
+
+Uma sala isométrica em pixel art (arte original, desenhada em código) que abre no navegador para você acompanhar o teste:
+
+- **Esquerda:** as personas disponíveis. Clique em **Chamar** e ela entra pela porta e se senta à mesa.
+- **Centro:** a sala, com até 10 personas à mesa. Durante o teste, cada uma tem um notebook cuja tela muda de cor conforme o estado (navegando, pensando, travou, desistiu, concluiu), e as falas aparecem em balões.
+- **Direita:** a ficha completa da persona selecionada (clique na lista ou no boneco), com a linha do tempo dela no teste.
+
+No Claude, basta pedir: *"use o prompt teste_na_sala para testar https://meuapp.test com a tarefa 'pedir um lanche'"*.
+
+Para ver a sala sem o Claude, com um teste simulado:
+
+```bash
+npm run sala
+```
+
+A sala roda só no seu computador (`127.0.0.1`, porta 4747 ou outra livre; mude com `PPERSONAS_PORTA`).
+
 ## Estrutura
 
 ```
@@ -80,6 +106,8 @@ personas/                  ← uma persona por arquivo JSON
 schema/persona.schema.json ← JSON Schema que toda persona segue
 src/core/                  ← lógica: carregar, buscar, filtrar, sortear
 src/mcp/                   ← servidor MCP (expõe o core)
+src/sala/                  ← servidor local da sala de testes (estado ao vivo)
+web/                       ← página da sala de testes
 scripts/                   ← validação das personas e teste do servidor
 ```
 
@@ -109,7 +137,7 @@ Sem MCP, você também pode colar o JSON de uma ou mais personas no seu assisten
 
 - [x] **v0.1:** schema + 10 personas
 - [x] **v0.2:** servidor MCP para qualquer IA consultar, listar, filtrar e sortear personas
-- [ ] Sala de testes visual: sala isométrica em pixel art, com a lista de personas à esquerda, as personas sentadas à mesa durante o teste e a ficha da persona selecionada à direita
+- [x] **v0.3:** sala de testes visual: sala isométrica em pixel art, com a lista de personas à esquerda, as personas sentadas à mesa durante o teste e a ficha da persona selecionada à direita
 - [ ] Agente testador: recebe uma URL ou repositório e uma tarefa, testa com as personas e gera um relatório de usabilidade
 - [ ] Mais personas e um gerador de novas personas
 

@@ -11,10 +11,12 @@ import {
   type Filtros,
   type Persona,
 } from "../core/personas.js";
+import { abrirNavegador, ESTADOS, MAX_LUGARES, SalaDeTestes } from "../sala/sala.js";
 
 const personas = carregarPersonas();
+const sala = new SalaDeTestes(personas);
 
-const server = new McpServer({ name: "ppersonas", version: "0.2.0" });
+const server = new McpServer({ name: "ppersonas", version: "0.3.0" });
 
 const json = (dados: unknown) => ({
   content: [{ type: "text" as const, text: JSON.stringify(dados, null, 2) }],
@@ -139,6 +141,7 @@ ${JSON.stringify(persona, null, 2)}
 2. Tente cumprir a tarefa passo a passo. A cada tela, narre em primeira pessoa, com a voz e as expressões da persona, o que ela vê, o que entende e o que sente.
 3. Se um gatilho de abandono acontecer, ou se a persona realisticamente desistiria, pare e explique por quê.
 4. Não use conhecimento que a persona não teria.
+5. Se a sala de testes estiver aberta, chame atualizar_teste a cada etapa importante (estado + uma fala curta na voz da persona) para o usuário acompanhar ao vivo.
 
 ## Relatório final (fora do personagem)
 - Concluiu a tarefa? (sim / com dificuldade / desistiu)
@@ -165,5 +168,144 @@ server.registerPrompt(
     return { messages: [{ role: "user", content: { type: "text", text: instrucoesDeTeste(persona, alvo, tarefa) } }] };
   },
 );
+
+// ---------------------------------------------------------------------------
+// Sala de testes visual
+// ---------------------------------------------------------------------------
+
+const tentar = async <T>(acao: () => T | Promise<T>) => {
+  try {
+    return json(await acao());
+  } catch (e) {
+    return erro((e as Error).message);
+  }
+};
+
+server.registerTool(
+  "abrir_sala_de_testes",
+  {
+    title: "Abrir sala de testes",
+    description:
+      "Abre no navegador a sala de testes visual: uma sala isométrica onde o usuário chama personas (lista à esquerda), vê a ficha de cada uma (à direita) e acompanha o teste ao vivo com as personas sentadas à mesa. Depois de abrir, peça ao usuário para chamar as personas e chame obter_selecao.",
+    inputSchema: {
+      abrir_navegador: z.boolean().default(true).describe("false para só devolver a URL"),
+    },
+  },
+  async ({ abrir_navegador }) =>
+    tentar(async () => {
+      const url = await sala.abrir();
+      const aberto = abrir_navegador ? abrirNavegador(url) : false;
+      return {
+        url,
+        navegador_aberto: aberto,
+        proximo_passo:
+          "Peça ao usuário para chamar as personas na lista da esquerda e avisar quando terminar; então chame obter_selecao e iniciar_teste.",
+      };
+    }),
+);
+
+server.registerTool(
+  "obter_selecao",
+  {
+    title: "Obter seleção da sala",
+    description: "Retorna os perfis completos das personas que o usuário chamou para a sala de testes.",
+    inputSchema: {},
+  },
+  async () =>
+    tentar(() => {
+      if (!sala.endereco) throw new Error("A sala não está aberta. Chame abrir_sala_de_testes primeiro.");
+      const selecionadas = sala.personasSelecionadas();
+      return { url: sala.endereco, total: selecionadas.length, personas: selecionadas };
+    }),
+);
+
+server.registerTool(
+  "iniciar_teste",
+  {
+    title: "Iniciar teste na sala",
+    description: `Começa um teste na sala: as personas se sentam à mesa (até ${MAX_LUGARES}) e a página mostra a solução e a tarefa. Sem persona_ids, usa as personas que o usuário chamou para a sala. Abre a sala se ainda não estiver aberta.`,
+    inputSchema: {
+      alvo: z.string().describe("URL, repositório ou descrição da solução testada"),
+      tarefa: z.string().describe("O que as personas vão tentar fazer"),
+      persona_ids: z.array(z.string()).max(MAX_LUGARES).optional(),
+    },
+  },
+  async ({ alvo, tarefa, persona_ids }) =>
+    tentar(async () => {
+      const novaSala = !sala.endereco;
+      const url = await sala.abrir();
+      if (novaSala) abrirNavegador(url);
+      const teste = sala.iniciarTeste(alvo, tarefa, persona_ids);
+      return {
+        url,
+        participantes: teste.participantes.map((p) => p.id),
+        proximo_passo:
+          "Teste cada persona com o prompt testar_como_persona (ou as mesmas regras) e chame atualizar_teste a cada etapa. No fim, chame finalizar_teste.",
+      };
+    }),
+);
+
+server.registerTool(
+  "atualizar_teste",
+  {
+    title: "Atualizar persona no teste",
+    description:
+      "Mostra na sala o que uma persona está fazendo agora. Estados: aguardando, navegando, pensando, travou, desistiu, concluiu. A fala aparece num balão sobre a persona: use uma frase curta, em primeira pessoa e na voz dela.",
+    inputSchema: {
+      persona_id: z.string(),
+      estado: z.enum(ESTADOS),
+      fala: z.string().max(240).optional().describe("Frase curta na voz da persona"),
+    },
+  },
+  async ({ persona_id, estado, fala }) => tentar(() => sala.atualizar(persona_id, estado, fala)),
+);
+
+server.registerTool(
+  "finalizar_teste",
+  {
+    title: "Finalizar teste",
+    description: "Encerra o teste na sala e mostra o resumo ao usuário.",
+    inputSchema: { resumo: z.string().optional().describe("Resumo dos principais achados") },
+  },
+  async ({ resumo }) => tentar(() => sala.finalizar(resumo)),
+);
+
+server.registerPrompt(
+  "teste_na_sala",
+  {
+    title: "Teste de usabilidade na sala",
+    description: "Roteiro completo: abre a sala, o usuário escolhe as personas e cada uma testa a solução ao vivo.",
+    argsSchema: {
+      alvo: z.string().describe("URL, repositório ou descrição da solução a testar"),
+      tarefa: z.string().describe("O que as personas devem tentar fazer"),
+    },
+  },
+  ({ alvo, tarefa }) => ({
+    messages: [
+      {
+        role: "user",
+        content: {
+          type: "text",
+          text: `Quero um teste de usabilidade com as personas do Ppersonas.
+
+- Solução: ${alvo}
+- Tarefa: ${tarefa}
+
+Roteiro:
+1. Chame abrir_sala_de_testes e me peça para escolher as personas na sala. Espere eu confirmar.
+2. Chame obter_selecao e depois iniciar_teste com a solução e a tarefa acima.
+3. Para cada persona, uma de cada vez: aja como ela (use o perfil completo), tente cumprir a tarefa e chame atualizar_teste a cada etapa (navegando, pensando, travou, desistiu ou concluiu), sempre com uma fala curta na voz dela.
+4. Chame finalizar_teste com um resumo.
+5. Me entregue o relatório: resultado por persona, problemas que se repetem com gravidade e evidência, e melhorias priorizadas.`,
+        },
+      },
+    ],
+  }),
+);
+
+// Encerra a sala quando o cliente MCP desconecta.
+process.stdin.on("close", () => {
+  void sala.fechar().finally(() => process.exit(0));
+});
 
 await server.connect(new StdioServerTransport());
