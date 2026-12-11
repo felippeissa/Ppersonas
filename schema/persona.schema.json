@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/felippeissa/Ppersonas/schema/persona.schema.json",
+  "title": "Proto-persona brasileira sintética",
+  "description": "Pessoa fictícia usada para testes de usabilidade, UX e validação de soluções. Nenhum dado corresponde a uma pessoa real.",
+  "type": "object",
+  "required": [
+    "id",
+    "nome",
+    "idade",
+    "genero",
+    "cpf",
+    "localizacao",
+    "escolaridade",
+    "profissao",
+    "renda_mensal",
+    "familia",
+    "rotina",
+    "tecnologia",
+    "comportamento",
+    "voz",
+    "citacao",
+    "metadados"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Identificador único, igual ao nome do arquivo sem .json"
+    },
+    "nome": { "type": "string" },
+    "apelido": { "type": "string" },
+    "idade": { "type": "integer", "minimum": 18, "maximum": 110 },
+    "genero": { "type": "string" },
+    "raca_cor": {
+      "type": "string",
+      "enum": ["branca", "preta", "parda", "amarela", "indígena"],
+      "description": "Categorias do IBGE"
+    },
+    "cpf": {
+      "type": "string",
+      "pattern": "^\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}$",
+      "description": "CPF FICTÍCIO com dígitos verificadores propositalmente inválidos, para nunca coincidir com o CPF de uma pessoa real"
+    },
+    "localizacao": {
+      "type": "object",
+      "required": ["cidade", "uf", "regiao", "zona"],
+      "additionalProperties": false,
+      "properties": {
+        "cidade": { "type": "string" },
+        "bairro": { "type": "string" },
+        "uf": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "regiao": {
+          "type": "string",
+          "enum": ["Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"]
+        },
+        "zona": { "type": "string", "enum": ["urbana", "rural"] }
+      }
+    },
+    "escolaridade": { "type": "string" },
+    "profissao": { "type": "string" },
+    "renda_mensal": {
+      "type": "object",
+      "required": ["faixa", "classe_social"],
+      "additionalProperties": false,
+      "properties": {
+        "faixa": { "type": "string" },
+        "classe_social": { "type": "string", "enum": ["A", "B", "C", "D", "E"] }
+      }
+    },
+    "familia": { "type": "string" },
+    "rotina": { "type": "string" },
+    "tecnologia": {
+      "type": "object",
+      "required": [
+        "dispositivo_principal",
+        "sistema",
+        "conexao",
+        "letramento_digital",
+        "apps_mais_usados",
+        "acessibilidade"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dispositivo_principal": { "type": "string" },
+        "outros_dispositivos": { "type": "array", "items": { "type": "string" } },
+        "sistema": { "type": "string" },
+        "conexao": { "type": "string" },
+        "letramento_digital": { "type": "string", "enum": ["baixo", "médio", "alto"] },
+        "apps_mais_usados": { "type": "array", "items": { "type": "string" } },
+        "meios_de_pagamento": { "type": "array", "items": { "type": "string" } },
+        "acessibilidade": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Necessidades de acessibilidade. Lista vazia se não houver."
+        }
+      }
+    },
+    "comportamento": {
+      "type": "object",
+      "required": [
+        "objetivos",
+        "frustracoes",
+        "paciencia",
+        "confianca_em_tecnologia",
+        "como_decide",
+        "gatilhos_de_abandono"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "objetivos": { "type": "array", "items": { "type": "string" } },
+        "frustracoes": { "type": "array", "items": { "type": "string" } },
+        "paciencia": { "type": "string", "enum": ["baixa", "média", "alta"] },
+        "confianca_em_tecnologia": { "type": "string", "enum": ["baixa", "média", "alta"] },
+        "como_decide": { "type": "string" },
+        "gatilhos_de_abandono": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "voz": {
+      "type": "object",
+      "required": ["estilo", "expressoes"],
+      "additionalProperties": false,
+      "properties": {
+        "estilo": { "type": "string", "description": "Como a persona fala e escreve" },
+        "expressoes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "citacao": { "type": "string", "description": "Uma frase que resume a persona" },
+    "metadados": {
+      "type": "object",
+      "required": ["ficticia", "versao", "criada_em"],
+      "additionalProperties": false,
+      "properties": {
+        "ficticia": { "const": true },
+        "versao": { "type": "string" },
+        "criada_em": { "type": "string", "format": "date" },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

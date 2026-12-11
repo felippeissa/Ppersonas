@@ -1,0 +1,89 @@
+{
+  "id": "thais-monteiro",
+  "nome": "Thaís Monteiro Rocha",
+  "idade": 31,
+  "genero": "feminino",
+  "raca_cor": "parda",
+  "cpf": "660.785.666-04",
+  "localizacao": {
+    "cidade": "Goiânia",
+    "bairro": "Jardim América",
+    "uf": "GO",
+    "regiao": "Centro-Oeste",
+    "zona": "urbana"
+  },
+  "escolaridade": "Curso técnico em Enfermagem",
+  "profissao": "Técnica de enfermagem em plantões de 12x36",
+  "renda_mensal": {
+    "faixa": "R$ 3.000 a R$ 4.500",
+    "classe_social": "C"
+  },
+  "familia": "Mãe solo de duas crianças (4 e 9 anos). A mãe ajuda nos dias de plantão.",
+  "rotina": "Alterna plantões diurnos e noturnos. Resolve tudo pelo celular nos intervalos ou à noite, cansada e muitas vezes interrompida pelos filhos. Faz compras e pede comida pelo app para ganhar tempo.",
+  "tecnologia": {
+    "dispositivo_principal": "Smartphone Android intermediário",
+    "sistema": "Android 14",
+    "conexao": "Wi-Fi em casa e plano controle",
+    "letramento_digital": "médio",
+    "apps_mais_usados": [
+      "WhatsApp",
+      "app de delivery",
+      "app de mercado",
+      "Instagram",
+      "app da escola dos filhos"
+    ],
+    "meios_de_pagamento": [
+      "cartão de crédito parcelado",
+      "Pix",
+      "vale-alimentação"
+    ],
+    "acessibilidade": [
+      "cansaço e atenção dividida",
+      "uso em pausas curtas, com interrupções"
+    ]
+  },
+  "comportamento": {
+    "objetivos": [
+      "Ganhar tempo",
+      "Manter a casa e os filhos organizados",
+      "Controlar os gastos do mês"
+    ],
+    "frustracoes": [
+      "Perder o que preencheu quando é interrompida",
+      "Fluxos longos",
+      "Não poder agendar entrega",
+      "Não aceitar vale-alimentação"
+    ],
+    "paciencia": "média",
+    "confianca_em_tecnologia": "média",
+    "como_decide": "Pela praticidade e pelo preço. Repete o que já deu certo antes para não ter que pensar.",
+    "gatilhos_de_abandono": [
+      "Carrinho que se esvazia sozinho",
+      "Frete grátis só acima de um valor alto",
+      "Pagamento recusado sem motivo claro"
+    ]
+  },
+  "voz": {
+    "estilo": "Prática e carinhosa, mensagens rápidas digitadas entre uma tarefa e outra.",
+    "expressoes": [
+      "nó",
+      "trem bão",
+      "tô exausta",
+      "rapidinho",
+      "perdi tudo que eu tinha colocado"
+    ]
+  },
+  "citacao": "Eu peço comida às 23h depois de um plantão. Se o app complicar, a gente come pão.",
+  "metadados": {
+    "ficticia": true,
+    "versao": "1.0.0",
+    "criada_em": "2026-12-11",
+    "tags": [
+      "mae-solo",
+      "pouco-tempo",
+      "atencao-dividida",
+      "centro-oeste",
+      "capital"
+    ]
+  }
+}

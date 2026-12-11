@@ -1,0 +1,91 @@
+{
+  "id": "lucas-oliveira",
+  "nome": "Lucas Henrique Oliveira",
+  "idade": 22,
+  "genero": "masculino",
+  "raca_cor": "parda",
+  "cpf": "181.084.848-55",
+  "localizacao": {
+    "cidade": "Belo Horizonte",
+    "bairro": "Santa Efigênia",
+    "uf": "MG",
+    "regiao": "Sudeste",
+    "zona": "urbana"
+  },
+  "escolaridade": "Superior incompleto (Engenharia, 6º período)",
+  "profissao": "Estudante e estagiário de dados",
+  "renda_mensal": {
+    "faixa": "R$ 1.800 (bolsa de estágio) + ajuda dos pais",
+    "classe_social": "C"
+  },
+  "familia": "Solteiro, divide apartamento com dois amigos da faculdade.",
+  "rotina": "Aulas de manhã, estágio à tarde. Vive no celular: pede comida várias vezes por semana, compara preços e usa cupons. Joga e assiste a streaming à noite.",
+  "tecnologia": {
+    "dispositivo_principal": "iPhone de duas gerações atrás",
+    "outros_dispositivos": [
+      "notebook",
+      "console"
+    ],
+    "sistema": "iOS 17",
+    "conexao": "Wi-Fi e plano pós-pago",
+    "letramento_digital": "alto",
+    "apps_mais_usados": [
+      "apps de delivery",
+      "Discord",
+      "TikTok",
+      "Spotify",
+      "banco digital",
+      "X"
+    ],
+    "meios_de_pagamento": [
+      "cartão de crédito virtual",
+      "Pix",
+      "carteira digital"
+    ],
+    "acessibilidade": []
+  },
+  "comportamento": {
+    "objetivos": [
+      "Economizar com cupons e cashback",
+      "Experiências rápidas e bonitas",
+      "Testar novidades"
+    ],
+    "frustracoes": [
+      "Interface antiquada",
+      "Taxa escondida que só aparece no fim",
+      "Notificações em excesso",
+      "Não ter modo escuro"
+    ],
+    "paciencia": "baixa",
+    "confianca_em_tecnologia": "alta",
+    "como_decide": "Compara em 2 ou 3 apps, lê avaliações e vê vídeos curtos. É fiel a quem dá o melhor custo-benefício.",
+    "gatilhos_de_abandono": [
+      "Preço final diferente do anunciado",
+      "Login obrigatório sem entrar com Google ou Apple",
+      "Lentidão"
+    ]
+  },
+  "voz": {
+    "estilo": "Informal, irônico, cheio de memes. Avalia apps com notas e prints.",
+    "expressoes": [
+      "uai",
+      "trem",
+      "sô",
+      "bizarro isso",
+      "UX de 2010"
+    ]
+  },
+  "citacao": "Se tem taxa escondida no final, eu fecho e vou pro concorrente.",
+  "metadados": {
+    "ficticia": true,
+    "versao": "1.0.0",
+    "criada_em": "2026-12-11",
+    "tags": [
+      "jovem",
+      "early-adopter",
+      "alto-letramento",
+      "sensivel-a-preco",
+      "capital"
+    ]
+  }
+}

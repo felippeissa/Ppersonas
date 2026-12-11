@@ -1,0 +1,92 @@
+{
+  "id": "valdir-schmitt",
+  "nome": "Valdir Schmitt",
+  "idade": 58,
+  "genero": "masculino",
+  "raca_cor": "branca",
+  "cpf": "983.293.771-30",
+  "localizacao": {
+    "cidade": "Sorriso",
+    "bairro": "Zona rural, fazenda a 60 km da cidade",
+    "uf": "MT",
+    "regiao": "Centro-Oeste",
+    "zona": "rural"
+  },
+  "escolaridade": "Ensino médio completo",
+  "profissao": "Produtor rural de soja e milho (médio porte)",
+  "renda_mensal": {
+    "faixa": "Acima de R$ 30.000 (muito variável por safra)",
+    "classe_social": "A"
+  },
+  "familia": "Casado, três filhos adultos. Um deles trabalha com ele na fazenda.",
+  "rotina": "Acorda às 5h e passa o dia na lavoura e no galpão. Usa o tablet para clima, cotação e gestão da fazenda. Vai à cidade uma vez por semana. É gaúcho e mudou para o Mato Grosso nos anos 90.",
+  "tecnologia": {
+    "dispositivo_principal": "Tablet Android robusto",
+    "outros_dispositivos": [
+      "smartphone Android",
+      "computador de mesa no escritório da fazenda"
+    ],
+    "sistema": "Android 13",
+    "conexao": "Internet via satélite na sede; sem sinal na maior parte da lavoura",
+    "letramento_digital": "médio",
+    "apps_mais_usados": [
+      "WhatsApp",
+      "app de previsão do tempo",
+      "app de cotação de grãos",
+      "banco",
+      "sistema de gestão agrícola"
+    ],
+    "meios_de_pagamento": [
+      "transferência",
+      "boleto",
+      "cartão de crédito corporativo"
+    ],
+    "acessibilidade": [
+      "presbiopia: usa óculos de leitura e às vezes esquece",
+      "usa em ambiente externo com sol forte e mãos sujas"
+    ]
+  },
+  "comportamento": {
+    "objetivos": [
+      "Decidir rápido com informação confiável",
+      "Reduzir custos da safra",
+      "Resolver burocracia sem ir à cidade"
+    ],
+    "frustracoes": [
+      "Apps que só funcionam online",
+      "Interface pensada para quem mora em cidade",
+      "Linguagem de marketing em vez de números",
+      "Suporte que só atende por chat"
+    ],
+    "paciencia": "baixa",
+    "confianca_em_tecnologia": "média",
+    "como_decide": "Pragmático: quer ver resultado e números. Confia na indicação de outros produtores e do agrônomo.",
+    "gatilhos_de_abandono": [
+      "Não funcionar sem internet",
+      "Excesso de etapas para algo simples",
+      "Não ter telefone de contato"
+    ]
+  },
+  "voz": {
+    "estilo": "Direto, poucas palavras, manda áudio curto. Sotaque gaúcho misturado com expressões do Mato Grosso.",
+    "expressoes": [
+      "bah, tchê",
+      "vamo ver",
+      "quanto custa isso?",
+      "não tenho tempo pra isso"
+    ]
+  },
+  "citacao": "No meio da lavoura não tem sinal. Se o aplicativo não aguenta isso, não serve pra mim.",
+  "metadados": {
+    "ficticia": true,
+    "versao": "1.0.0",
+    "criada_em": "2026-12-11",
+    "tags": [
+      "agro",
+      "rural",
+      "offline",
+      "alta-renda",
+      "centro-oeste"
+    ]
+  }
+}

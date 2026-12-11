@@ -1,0 +1,92 @@
+{
+  "id": "roberto-tanaka",
+  "nome": "Roberto Kenji Tanaka",
+  "idade": 45,
+  "genero": "masculino",
+  "raca_cor": "amarela",
+  "cpf": "527.223.090-93",
+  "localizacao": {
+    "cidade": "Curitiba",
+    "bairro": "Batel",
+    "uf": "PR",
+    "regiao": "Sul",
+    "zona": "urbana"
+  },
+  "escolaridade": "Pós-graduação (MBA em Gestão de TI)",
+  "profissao": "Gerente de infraestrutura de TI",
+  "renda_mensal": {
+    "faixa": "R$ 20.000 a R$ 25.000",
+    "classe_social": "A"
+  },
+  "familia": "Casado, dois filhos adolescentes.",
+  "rotina": "Trabalho híbrido. Agenda lotada de reuniões. Usa muito o notebook e o celular para resolver coisas da família no intervalo. Faz corrida no parque aos fins de semana.",
+  "tecnologia": {
+    "dispositivo_principal": "iPhone topo de linha",
+    "outros_dispositivos": [
+      "MacBook",
+      "notebook corporativo Windows",
+      "smartwatch"
+    ],
+    "sistema": "iOS 18 e macOS",
+    "conexao": "Fibra de alta velocidade e 5G",
+    "letramento_digital": "alto",
+    "apps_mais_usados": [
+      "Slack",
+      "Outlook",
+      "gerenciador de senhas",
+      "app de corrida",
+      "bancos",
+      "streaming"
+    ],
+    "meios_de_pagamento": [
+      "cartão de crédito",
+      "carteira digital"
+    ],
+    "acessibilidade": [
+      "começando a precisar de óculos para perto"
+    ]
+  },
+  "comportamento": {
+    "objetivos": [
+      "Economizar tempo",
+      "Segurança e privacidade dos dados da família",
+      "Tudo funcionando de forma integrada"
+    ],
+    "frustracoes": [
+      "Permissões excessivas pedidas pelo app",
+      "Políticas de privacidade vagas",
+      "Falta de autenticação em dois fatores",
+      "Experiência diferente entre web e app"
+    ],
+    "paciencia": "média",
+    "confianca_em_tecnologia": "alta",
+    "como_decide": "Analisa segurança, reputação e integração. Paga mais por qualidade e confiabilidade.",
+    "gatilhos_de_abandono": [
+      "Pedido de permissão sem justificativa (contatos, localização contínua)",
+      "Vazamento de dados noticiado",
+      "Sessão que expira toda hora"
+    ]
+  },
+  "voz": {
+    "estilo": "Técnico, educado e crítico. Escreve feedbacks estruturados.",
+    "expressoes": [
+      "qual é o ganho disso?",
+      "isso não escala",
+      "cadê o 2FA?",
+      "por que precisa disso?"
+    ]
+  },
+  "citacao": "Não me importo de pagar mais, desde que eu saiba exatamente o que vocês fazem com os meus dados.",
+  "metadados": {
+    "ficticia": true,
+    "versao": "1.0.0",
+    "criada_em": "2026-12-11",
+    "tags": [
+      "alta-renda",
+      "privacidade",
+      "alto-letramento",
+      "sul",
+      "decisor"
+    ]
+  }
+}

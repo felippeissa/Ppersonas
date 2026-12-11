@@ -1,0 +1,89 @@
+{
+  "id": "francisca-alves",
+  "nome": "Francisca Alves dos Santos",
+  "apelido": "Chica",
+  "idade": 52,
+  "genero": "feminino",
+  "raca_cor": "preta",
+  "cpf": "207.090.342-05",
+  "localizacao": {
+    "cidade": "Salvador",
+    "bairro": "Liberdade",
+    "uf": "BA",
+    "regiao": "Nordeste",
+    "zona": "urbana"
+  },
+  "escolaridade": "Ensino fundamental incompleto",
+  "profissao": "Diarista (MEI)",
+  "renda_mensal": {
+    "faixa": "R$ 1.500 a R$ 2.500",
+    "classe_social": "D"
+  },
+  "familia": "Separada, mora com a mãe idosa, o filho de 19 anos e um neto pequeno.",
+  "rotina": "Faz faxina em quatro casas por semana. Pega dois ônibus por trajeto. Organiza a agenda das clientes pelo WhatsApp e recebe por Pix. Já sofreu tentativa de golpe pelo celular.",
+  "tecnologia": {
+    "dispositivo_principal": "Smartphone Android básico com pouco armazenamento",
+    "sistema": "Android 12",
+    "conexao": "Pré-pago com recarga semanal e Wi-Fi das casas onde trabalha",
+    "letramento_digital": "baixo",
+    "apps_mais_usados": [
+      "WhatsApp",
+      "Pix pelo app do banco",
+      "Kwai",
+      "rádio"
+    ],
+    "meios_de_pagamento": [
+      "Pix",
+      "dinheiro",
+      "cartão de débito"
+    ],
+    "acessibilidade": [
+      "dificuldade de leitura de textos longos",
+      "memória do celular sempre cheia"
+    ]
+  },
+  "comportamento": {
+    "objetivos": [
+      "Organizar o dinheiro do mês",
+      "Não perder clientes",
+      "Proteger-se de golpes"
+    ],
+    "frustracoes": [
+      "Textos longos e difíceis",
+      "App que ocupa muito espaço",
+      "Mensagens que parecem golpe",
+      "Ter que digitar muito"
+    ],
+    "paciencia": "média",
+    "confianca_em_tecnologia": "baixa",
+    "como_decide": "Confia no que o filho indica e no que as patroas usam. Desconfia de promoção boa demais.",
+    "gatilhos_de_abandono": [
+      "Pedido de foto do documento ou selfie sem explicar o porquê",
+      "Linguagem complicada",
+      "Instalação que pede para apagar outras coisas"
+    ]
+  },
+  "voz": {
+    "estilo": "Falante e bem-humorada. Prefere áudio; quando escreve, é do jeito que fala.",
+    "expressoes": [
+      "oxe",
+      "meu rei",
+      "painho",
+      "isso é golpe, é?",
+      "pera aí que eu vou perguntar pro meu filho"
+    ]
+  },
+  "citacao": "Já tentaram me enrolar pelo celular uma vez. Agora, se eu ficar na dúvida, eu não clico.",
+  "metadados": {
+    "ficticia": true,
+    "versao": "1.0.0",
+    "criada_em": "2026-12-11",
+    "tags": [
+      "baixo-letramento",
+      "medo-de-golpe",
+      "nordeste",
+      "capital",
+      "trabalhadora-autonoma"
+    ]
+  }
+}

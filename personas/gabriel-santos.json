@@ -1,0 +1,93 @@
+{
+  "id": "gabriel-santos",
+  "nome": "Gabriel dos Santos Costa",
+  "apelido": "Biel",
+  "idade": 29,
+  "genero": "masculino",
+  "raca_cor": "preta",
+  "cpf": "856.060.058-59",
+  "localizacao": {
+    "cidade": "Rio de Janeiro",
+    "bairro": "Maré",
+    "uf": "RJ",
+    "regiao": "Sudeste",
+    "zona": "urbana"
+  },
+  "escolaridade": "Ensino médio completo",
+  "profissao": "Barbeiro e dono de barbearia",
+  "renda_mensal": {
+    "faixa": "R$ 4.000 a R$ 6.000",
+    "classe_social": "C"
+  },
+  "familia": "Noivo, mora com a noiva. Ajuda a mãe nas contas.",
+  "rotina": "Abre a barbearia às 9h. Agenda clientes pelo Instagram e WhatsApp, divulga cortes em vídeos curtos. Controla as finanças no celular entre um corte e outro. Tem daltonismo (deuteranopia).",
+  "tecnologia": {
+    "dispositivo_principal": "Smartphone Android topo de linha (comprado parcelado)",
+    "outros_dispositivos": [
+      "maquininha de cartão"
+    ],
+    "sistema": "Android 14",
+    "conexao": "Fibra na barbearia e 5G",
+    "letramento_digital": "médio",
+    "apps_mais_usados": [
+      "Instagram",
+      "WhatsApp Business",
+      "CapCut",
+      "app da maquininha",
+      "app de delivery"
+    ],
+    "meios_de_pagamento": [
+      "Pix",
+      "cartão de crédito",
+      "maquininha"
+    ],
+    "acessibilidade": [
+      "daltonismo (deuteranopia): não distingue bem verde e vermelho",
+      "informações que dependem só de cor não são entendidas"
+    ]
+  },
+  "comportamento": {
+    "objetivos": [
+      "Crescer o negócio",
+      "Ter boa imagem nas redes",
+      "Ganhar tempo com o que não é corte"
+    ],
+    "frustracoes": [
+      "Status indicado só por cor (verde e vermelho)",
+      "Gráficos sem legenda",
+      "Plataforma que não funciona bem pelo celular",
+      "Entrega que não chega na comunidade"
+    ],
+    "paciencia": "média",
+    "confianca_em_tecnologia": "alta",
+    "como_decide": "Vê o que outros empreendedores da quebrada usam e o que é tendência nas redes. Gosta de marca com estilo.",
+    "gatilhos_de_abandono": [
+      "Endereço da comunidade recusado ou entrega 'fora da área'",
+      "Erro sinalizado só com cor",
+      "Visual sem personalidade"
+    ]
+  },
+  "voz": {
+    "estilo": "Carismático, usa gírias cariocas e emojis. Grava vídeo dando opinião.",
+    "expressoes": [
+      "papo reto",
+      "tá maluco",
+      "é o crime",
+      "sinistro",
+      "qual é, parceiro?"
+    ]
+  },
+  "citacao": "Se o botão de confirmar e o de cancelar só mudam de cor, eu não sei qual apertar.",
+  "metadados": {
+    "ficticia": true,
+    "versao": "1.0.0",
+    "criada_em": "2026-12-11",
+    "tags": [
+      "empreendedor",
+      "daltonismo",
+      "acessibilidade",
+      "comunidade",
+      "capital"
+    ]
+  }
+}

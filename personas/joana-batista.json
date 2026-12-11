@@ -1,0 +1,84 @@
+{
+  "id": "joana-batista",
+  "nome": "Joana Batista Ferreira",
+  "idade": 41,
+  "genero": "feminino",
+  "raca_cor": "indígena",
+  "cpf": "281.115.252-31",
+  "localizacao": {
+    "cidade": "Parintins",
+    "bairro": "Comunidade ribeirinha às margens do rio Amazonas",
+    "uf": "AM",
+    "regiao": "Norte",
+    "zona": "rural"
+  },
+  "escolaridade": "Ensino fundamental completo",
+  "profissao": "Artesã e vendedora de artesanato regional",
+  "renda_mensal": {
+    "faixa": "R$ 1.000 a R$ 2.000 (sazonal, maior no festival)",
+    "classe_social": "D"
+  },
+  "familia": "Casada, quatro filhos. O marido é pescador.",
+  "rotina": "Produz artesanato em casa e vai de barco até a cidade para vender. Usa o celular para divulgar peças e receber Pix. Internet só em alguns horários e pontos da comunidade.",
+  "tecnologia": {
+    "dispositivo_principal": "Smartphone Android básico, compartilhado com a filha mais velha",
+    "sistema": "Android 11",
+    "conexao": "Internet via antena comunitária, lenta e que cai com frequência; 4G só na cidade",
+    "letramento_digital": "médio",
+    "apps_mais_usados": [
+      "WhatsApp",
+      "Instagram (pela filha)",
+      "Pix pelo app do banco"
+    ],
+    "meios_de_pagamento": [
+      "dinheiro",
+      "Pix"
+    ],
+    "acessibilidade": [
+      "conexão muito lenta",
+      "celular com pouco armazenamento"
+    ]
+  },
+  "comportamento": {
+    "objetivos": [
+      "Vender mais para fora do Amazonas",
+      "Receber pagamento sem precisar ir ao banco na cidade"
+    ],
+    "frustracoes": [
+      "App que precisa estar online o tempo todo",
+      "Frete caro ou que não entrega na região",
+      "CEP da comunidade não é reconhecido",
+      "Atualização obrigatória e pesada"
+    ],
+    "paciencia": "alta",
+    "confianca_em_tecnologia": "média",
+    "como_decide": "Pela indicação de parentes e de outras artesãs. Valoriza quem trata bem e explica com calma.",
+    "gatilhos_de_abandono": [
+      "Não aceitar o endereço dela",
+      "App que não abre sem internet",
+      "Muitas fotos pesadas carregando"
+    ]
+  },
+  "voz": {
+    "estilo": "Calma e acolhedora. Escreve pouco e prefere áudio.",
+    "expressoes": [
+      "égua",
+      "maninha",
+      "a internet caiu de novo",
+      "aqui não chega não"
+    ]
+  },
+  "citacao": "Meu trabalho é bonito, o difícil é fazer ele chegar longe daqui.",
+  "metadados": {
+    "ficticia": true,
+    "versao": "1.0.0",
+    "criada_em": "2026-12-11",
+    "tags": [
+      "norte",
+      "ribeirinha",
+      "rural",
+      "conexao-instavel",
+      "empreendedora"
+    ]
+  }
+}

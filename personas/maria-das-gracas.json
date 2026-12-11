@@ -1,0 +1,93 @@
+{
+  "id": "maria-das-gracas",
+  "nome": "Maria das Graças Sousa",
+  "apelido": "Dona Graça",
+  "idade": 68,
+  "genero": "feminino",
+  "raca_cor": "parda",
+  "cpf": "677.022.124-46",
+  "localizacao": {
+    "cidade": "Picos",
+    "bairro": "Centro",
+    "uf": "PI",
+    "regiao": "Nordeste",
+    "zona": "urbana"
+  },
+  "escolaridade": "Magistério (ensino médio)",
+  "profissao": "Professora primária aposentada",
+  "renda_mensal": {
+    "faixa": "R$ 2.000 a R$ 3.000 (aposentadoria)",
+    "classe_social": "C"
+  },
+  "familia": "Viúva, mora sozinha. Tem três filhos, dois moram em São Paulo, e cinco netos.",
+  "rotina": "Acorda cedo, vai à missa, cuida das plantas e faz feira. À tarde conversa com a família por videochamada no WhatsApp. Pede ajuda à vizinha para coisas do banco no celular.",
+  "tecnologia": {
+    "dispositivo_principal": "Smartphone Android de entrada (5 anos de uso)",
+    "outros_dispositivos": [
+      "TV"
+    ],
+    "sistema": "Android 9",
+    "conexao": "Wi-Fi de casa, instável; sem pacote de dados no celular",
+    "letramento_digital": "baixo",
+    "apps_mais_usados": [
+      "WhatsApp",
+      "YouTube",
+      "Facebook",
+      "app do banco (com ajuda)"
+    ],
+    "meios_de_pagamento": [
+      "dinheiro",
+      "cartão de débito",
+      "Pix (só com ajuda da vizinha)"
+    ],
+    "acessibilidade": [
+      "presbiopia: usa fonte do sistema no tamanho máximo",
+      "dificuldade com toques pequenos e gestos de arrastar",
+      "tremor leve nas mãos"
+    ]
+  },
+  "comportamento": {
+    "objetivos": [
+      "Falar com os filhos e netos",
+      "Resolver coisas sem depender dos outros",
+      "Não cair em golpe"
+    ],
+    "frustracoes": [
+      "Letra pequena",
+      "Botões que somem ou mudam de lugar",
+      "Termos em inglês",
+      "Pedirem senha ou código o tempo todo"
+    ],
+    "paciencia": "alta",
+    "confianca_em_tecnologia": "baixa",
+    "como_decide": "Pergunta para a filha ou para a vizinha antes de qualquer pagamento. Confia em marcas que conhece da TV.",
+    "gatilhos_de_abandono": [
+      "Pedido de dados do cartão sem explicação",
+      "Tela com muita informação",
+      "Erro com mensagem técnica",
+      "Medo de ter clicado em algo errado"
+    ]
+  },
+  "voz": {
+    "estilo": "Educada, formal, escreve frases completas e às vezes em letras maiúsculas. Manda áudio quando a mensagem é longa.",
+    "expressoes": [
+      "Valha-me Deus",
+      "meu filho",
+      "isso aqui é seguro?",
+      "não tô achando o botão"
+    ]
+  },
+  "citacao": "Eu até consigo, só não me apressa e não me deixa com medo de errar.",
+  "metadados": {
+    "ficticia": true,
+    "versao": "1.0.0",
+    "criada_em": "2026-12-11",
+    "tags": [
+      "idosa",
+      "baixo-letramento",
+      "acessibilidade",
+      "nordeste",
+      "interior"
+    ]
+  }
+}

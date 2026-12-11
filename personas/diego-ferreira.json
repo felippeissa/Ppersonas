@@ -1,0 +1,90 @@
+{
+  "id": "diego-ferreira",
+  "nome": "Diego Ferreira Lima",
+  "apelido": "Diegão",
+  "idade": 27,
+  "genero": "masculino",
+  "raca_cor": "preta",
+  "cpf": "012.512.894-36",
+  "localizacao": {
+    "cidade": "São Paulo",
+    "bairro": "Itaquera",
+    "uf": "SP",
+    "regiao": "Sudeste",
+    "zona": "urbana"
+  },
+  "escolaridade": "Ensino médio completo",
+  "profissao": "Entregador de aplicativo (moto)",
+  "renda_mensal": {
+    "faixa": "R$ 2.500 a R$ 4.000 (variável)",
+    "classe_social": "C"
+  },
+  "familia": "Mora com a companheira e a filha de 3 anos.",
+  "rotina": "Trabalha de 10 a 12 horas por dia rodando em vários apps de entrega. Usa o celular preso no guidão, com uma mão e muitas vezes com luva. Almoça rápido entre corridas.",
+  "tecnologia": {
+    "dispositivo_principal": "Smartphone Android intermediário com a tela trincada",
+    "sistema": "Android 13",
+    "conexao": "Dados móveis pré-pagos que acabam no fim do mês; sinal ruim em alguns trechos",
+    "letramento_digital": "médio",
+    "apps_mais_usados": [
+      "apps de entrega",
+      "WhatsApp",
+      "Waze",
+      "Instagram",
+      "banco digital"
+    ],
+    "meios_de_pagamento": [
+      "Pix",
+      "cartão de débito de banco digital"
+    ],
+    "acessibilidade": [
+      "uso com uma mão só",
+      "sol forte na tela",
+      "ambiente barulhento"
+    ]
+  },
+  "comportamento": {
+    "objetivos": [
+      "Ganhar mais por hora",
+      "Resolver tudo em poucos toques",
+      "Economizar dados"
+    ],
+    "frustracoes": [
+      "App que trava ou demora a carregar",
+      "Cadastro longo",
+      "Vídeo ou imagem pesada que gasta dados",
+      "Botão importante no topo da tela, longe do polegar"
+    ],
+    "paciencia": "baixa",
+    "confianca_em_tecnologia": "média",
+    "como_decide": "Pelo mais rápido e mais barato. Testa e, se não funcionar na primeira, desinstala.",
+    "gatilhos_de_abandono": [
+      "Mais de 3 telas para concluir algo",
+      "Tela de carregamento longa",
+      "Obrigar a criar conta antes de mostrar o preço"
+    ]
+  },
+  "voz": {
+    "estilo": "Direto, mensagens curtas, abreviações e muitos áudios.",
+    "expressoes": [
+      "mano",
+      "tá ligado",
+      "é nóis",
+      "demorou demais isso aí",
+      "tô sem tempo"
+    ]
+  },
+  "citacao": "Se eu tiver que parar a moto pra entender, já era.",
+  "metadados": {
+    "ficticia": true,
+    "versao": "1.0.0",
+    "criada_em": "2026-12-11",
+    "tags": [
+      "jovem-adulto",
+      "pressa",
+      "mobile-first",
+      "dados-limitados",
+      "capital"
+    ]
+  }
+}

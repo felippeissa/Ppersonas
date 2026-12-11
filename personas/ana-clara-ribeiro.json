@@ -1,0 +1,93 @@
+{
+  "id": "ana-clara-ribeiro",
+  "nome": "Ana Clara Ribeiro",
+  "idade": 34,
+  "genero": "feminino",
+  "raca_cor": "branca",
+  "cpf": "187.258.632-83",
+  "localizacao": {
+    "cidade": "Porto Alegre",
+    "bairro": "Partenon",
+    "uf": "RS",
+    "regiao": "Sul",
+    "zona": "urbana"
+  },
+  "escolaridade": "Superior completo (Administração)",
+  "profissao": "Assistente administrativa em órgão público",
+  "renda_mensal": {
+    "faixa": "R$ 5.000 a R$ 7.000",
+    "classe_social": "B"
+  },
+  "familia": "Casada, sem filhos. Mora com o marido e uma cachorra-guia.",
+  "rotina": "Trabalha das 8h às 17h. Vai de ônibus. Tem baixa visão por retinopatia e usa leitor de tela e ampliação no dia a dia. Faz mercado e compras quase só pela internet.",
+  "tecnologia": {
+    "dispositivo_principal": "iPhone recente",
+    "outros_dispositivos": [
+      "notebook com leitor de tela NVDA"
+    ],
+    "sistema": "iOS 18",
+    "conexao": "Fibra em casa e 5G",
+    "letramento_digital": "alto",
+    "apps_mais_usados": [
+      "WhatsApp",
+      "app de mercado",
+      "app de transporte",
+      "audiolivros",
+      "banco"
+    ],
+    "meios_de_pagamento": [
+      "cartão de crédito",
+      "Pix",
+      "carteira digital"
+    ],
+    "acessibilidade": [
+      "baixa visão severa: usa VoiceOver",
+      "ampliação de tela",
+      "alto contraste",
+      "depende de textos alternativos e rótulos nos botões"
+    ]
+  },
+  "comportamento": {
+    "objetivos": [
+      "Ter autonomia total nas compras e serviços",
+      "Não precisar pedir ajuda para tarefas simples"
+    ],
+    "frustracoes": [
+      "Botões sem rótulo (o leitor diz só 'botão')",
+      "Imagens sem descrição",
+      "CAPTCHA visual",
+      "Pop-ups que prendem o foco",
+      "Contraste baixo de texto cinza claro"
+    ],
+    "paciencia": "média",
+    "confianca_em_tecnologia": "alta",
+    "como_decide": "Fica com o serviço mais acessível, mesmo que seja mais caro. Recomenda e critica bastante em grupos de pessoas com deficiência.",
+    "gatilhos_de_abandono": [
+      "Fluxo impossível de concluir com leitor de tela",
+      "Informação essencial só em imagem",
+      "Tempo limite curto para preencher"
+    ]
+  },
+  "voz": {
+    "estilo": "Articulada, objetiva, aponta problemas com precisão. Usa ditado por voz.",
+    "expressoes": [
+      "bah",
+      "tri",
+      "isso não é acessível",
+      "o leitor não lê esse botão"
+    ]
+  },
+  "citacao": "Acessibilidade não é favor: se eu não consigo pagar sozinha, o app está quebrado.",
+  "metadados": {
+    "ficticia": true,
+    "versao": "1.0.0",
+    "criada_em": "2026-12-11",
+    "tags": [
+      "pcd",
+      "baixa-visao",
+      "leitor-de-tela",
+      "alto-letramento",
+      "sul"
+    ]
+  }
+}
