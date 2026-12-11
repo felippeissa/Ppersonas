@@ -23,12 +23,71 @@ O Ppersonas é uma base aberta de pessoas fictícias de todo o Brasil, com conte
 
 Cobertura: as 5 regiões do Brasil, zona urbana e rural, classes A a E, letramento digital baixo, médio e alto, e diferentes necessidades de acessibilidade.
 
+## Usar no Claude (servidor MCP)
+
+O Ppersonas é um servidor [MCP](https://modelcontextprotocol.io): qualquer IA compatível (Claude Code, Claude Desktop, Cursor, VS Code…) consegue consultar as personas. Requer Node.js 18 ou superior.
+
+**Claude Code**
+
+```bash
+claude mcp add ppersonas -- npx -y github:felippeissa/Ppersonas
+```
+
+**Claude Desktop** (`claude_desktop_config.json`)
+
+```json
+{
+  "mcpServers": {
+    "ppersonas": {
+      "command": "npx",
+      "args": ["-y", "github:felippeissa/Ppersonas"]
+    }
+  }
+}
+```
+
+**A partir de um clone local**
+
+```bash
+git clone https://github.com/felippeissa/Ppersonas.git
+cd Ppersonas && npm install
+claude mcp add ppersonas -- node "$(pwd)/dist/mcp/server.js"
+```
+
+### O que o servidor oferece
+
+| Tipo | Nome | Para que serve |
+|---|---|---|
+| Ferramenta | `listar_personas` | Lista todas as personas, resumidas |
+| Ferramenta | `buscar_persona` | Perfil completo de uma persona pelo `id` |
+| Ferramenta | `filtrar_personas` | Filtra por região, UF, zona, idade, classe, letramento digital, paciência, acessibilidade, tag ou texto livre |
+| Ferramenta | `sortear_personas` | Sorteia N personas (opcionalmente filtradas) com perfil completo |
+| Recurso | `persona://{id}` | Cada persona como recurso JSON |
+| Prompt | `testar_como_persona` | Instruções para a IA testar uma solução no papel da persona e devolver um relatório de usabilidade |
+
+Exemplos de pedidos ao Claude:
+
+> "Use o ppersonas e me mostre as personas com baixo letramento digital."
+>
+> "Sorteie 3 personas do Nordeste e teste como cada uma faria o cadastro em https://meuapp.test."
+
+Para usar outra pasta de personas, defina a variável de ambiente `PPERSONAS_DIR`.
+
 ## Estrutura
 
 ```
 personas/                  ← uma persona por arquivo JSON
 schema/persona.schema.json ← JSON Schema que toda persona segue
+src/core/                  ← lógica: carregar, buscar, filtrar, sortear
+src/mcp/                   ← servidor MCP (expõe o core)
+scripts/                   ← validação das personas e teste do servidor
 ```
+
+## Contribuir com novas personas
+
+1. Crie `personas/<id>.json` seguindo o [schema](schema/persona.schema.json). O `id` deve ser igual ao nome do arquivo.
+2. Use um CPF **com dígitos verificadores inválidos**.
+3. Rode `npm test`: ele valida todas as personas contra o schema, confere os CPFs e testa o servidor.
 
 Cada persona traz:
 
@@ -42,16 +101,16 @@ Cada persona traz:
 
 ## Como usar hoje
 
-Cole o JSON de uma ou mais personas no seu assistente de IA e peça, por exemplo:
+Sem MCP, você também pode colar o JSON de uma ou mais personas no seu assistente de IA e pedir, por exemplo:
 
 > "Aja como esta persona e tente pedir um lanche no meu app em `<url>`. Narre o que você pensa a cada tela, onde trava e se desistiria."
 
 ## Roadmap
 
 - [x] **v0.1:** schema + 10 personas
-- [ ] Servidor MCP para qualquer IA consultar, listar e filtrar personas
+- [x] **v0.2:** servidor MCP para qualquer IA consultar, listar, filtrar e sortear personas
+- [ ] Sala de testes visual: sala isométrica em pixel art, com a lista de personas à esquerda, as personas sentadas à mesa durante o teste e a ficha da persona selecionada à direita
 - [ ] Agente testador: recebe uma URL ou repositório e uma tarefa, testa com as personas e gera um relatório de usabilidade
-- [ ] Interface web para enviar a solução e receber o relatório
 - [ ] Mais personas e um gerador de novas personas
 
 ## Aviso importante

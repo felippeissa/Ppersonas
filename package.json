@@ -1,0 +1,47 @@
+{
+  "name": "ppersonas",
+  "version": "0.2.0",
+  "description": "Ppersonas (ProtoPersonas): proto-personas brasileiras sintéticas para testes de usabilidade e UX com IA, servidas via MCP",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ppersonas": "dist/mcp/server.js"
+  },
+  "files": [
+    "dist",
+    "personas",
+    "schema"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "start": "node dist/mcp/server.js",
+    "validate": "node scripts/validate.mjs",
+    "test": "npm run build && npm run validate && node scripts/smoke-test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/felippeissa/Ppersonas.git"
+  },
+  "keywords": [
+    "mcp",
+    "personas",
+    "ux",
+    "usabilidade",
+    "brasil",
+    "proto-personas"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "typescript": "^7.0.2"
+  }
+}
